@@ -124,7 +124,7 @@ This should now succeed and generate the debug APK *bin/love-android-debug.apk* 
    ant debug install
 
 
-Congratulation! You now have an unsigned debug version of the love2d APK on your phone. Your game is of course not yet in it so all you will see is the "super toast - no game" screen. We will fix that in a moment, but for now on note that the Android port runs love2d version 0.10.0 which differs from the one on our PC.
+Congratulation! You now have an unsigned debug version of the love2d APK on your phone. Your game is of course not yet in it so all you will see is the "super toast - no game" screen. We will fix that in a moment, but for now note that the Android port runs love2d version 0.10.0 which differs from the one on our PC.
 
 
 2. build game and fix issues
