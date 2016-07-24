@@ -3,11 +3,9 @@ Flappybalt on Android
 
 This guide explains how to package your löve2d game for Android and publish it. The process is divided into three major parts:
 
-
 1. How to compile love for Android
-2. How to package your for Android binary and sign it
-3. How to fix miscellaneous issues that show up when moving from a computer to a smartphone
-
+2. How to build and tune your game for Android
+3. How to sign and publish your game
 
 But before we start, some very important things to consider
 
@@ -126,17 +124,128 @@ This should now succeed and generate the debug APK *bin/love-android-debug.apk* 
    ant debug install
 
 
-Congratulation! You now have an unsigned debug version of the love2d APK on your phone. Your game is of course not yet in it so all you will see is the "super toast - no game" screen. We will fix that in a moment, but for now on note that the Android port runs love2d version 0.1.0 which differs from the one on our PC.
+Congratulation! You now have an unsigned debug version of the love2d APK on your phone. Your game is of course not yet in it so all you will see is the "super toast - no game" screen. We will fix that in a moment, but for now on note that the Android port runs love2d version 0.10.0 which differs from the one on our PC.
 
 
-2. add game and sign it
------------------------
+2. build game and fix issues
+----------------------------
+
+The Android port looks for game.love amongs its assets, if it doesn't find it there it will look for main.lua in /sdcard/lovegame. If that also fails it will show you the "no game" screen. What we will do next is to create a game.love file, put it at in the right place and then rebuild the APK.
+
+
+First, lets get the game packaged as a .love file:
+
+::
+
+   cd ~/love-android/
+   git clone https://github.com/tube42/flappybalt-love2d.git
+   cd flappybalt-love2d
+   git checkout a7f65ea2ed
+   make setup
+   make package
+   ls -l *.love
+
+Add it to the android project and recompile it
+::
+
+   cd ~/love-android/love-android-sdl2
+   mkdir -p assets
+   cp ~/love-android/flappybalt-love2d/flappybalt.love assets/game.love
+   ant debug install
+
+
+The game is now on your phone but does not yet work properly. Lets look at some issues and try to fix them.
+   
+
+Don't be a dick!
+~~~~~~~~~~~~~~~~
+
+Lets start with a (to me) very important fix: permission minimization. Open the AndroidManifest.xml and remove these lines::
+
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.VIBRATE"/>
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+  <!-- Allow writing to external storage -->
+  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+You don't need these permissions and asking for too many permissions is just lame and Android users hate that.
+
+
+Version differences
+~~~~~~~~~~~~~~~~~~~
+You will get an error about call to 'getWidth'. This is because this and getHeight() has moved from love.window to love.graphics. Try this
+::
+
+   -- make it work on both 0.9.x (PC) and 0.10.x (phone)
+   local getWidth = love.window.getWidth or love.graphics.getWidth
+   local getHeight = love.window.getHeight or love.graphics.getHeight
+
+Then replace all other calls with these two.
+
+Screen orientation
+~~~~~~~~~~~~~~~~~~
+On my device the game runs landscape mode. Fix that by editing the orientation in the AndroidManifest.xml file:
+::
+
+   ...
+   android:screenOrientation="portrait" >
+
+
+Add touch support
+~~~~~~~~~~~~~~~~~
+
+The game uses keyboard for control but we only have touch. Add these lines to main.lua::
+
+   function love.mousepressed(x,y,button,istouch)
+      if istouch then
+         if app.player.alive then
+	    app.player:flap()
+         end
+      end
+   end
+
+
+Fix resolution
+~~~~~~~~~~~~~~
+
+The original game is hard-coded to 160x240 with three times magnifications (hence 480x720). This approach does not work on a phone where you can come across all kind of screen sizes. Since the art and physics are hard-coded to this resolution we cant really do much other than maximizing our use of the screen area.
+
+Start by computing the scale, change this line::
+
+  local SCALE = 3
+
+To::
+
+  local SCALE = math.floor( math.max( 1, math.min( getWidth() / 160, getHeight() / 240)))
+
+Now the scale is okay but the screen may not be centred. Compute the virtual (0,0) for game to be centred::
+
+  local x0 = math.floor( (getWidth() / SCALE - 160) / 2)
+  local y0 = math.floor( (getHeight() / SCALE - 240) / 2)
+
+Then make sure the camera uses it::
+
+   function app:load()
+      ...
+      self.camera.x = -x0 * SCALE
+      self.camera.y = -y0 * SCALE
+
+Also add this line to the same function to get rid of the ugly black borders::
+
+  love.graphics.setBackgroundColor( 176, 176, 191)
+
+
+Fix the paddle position
+~~~~~~~~~~~~~~~~~~~~~~~
 
 TODO
 
+Fix save file
+~~~~~~~~~~~~~
+TODO
 
-3. fixing issues
-----------------
 
+3. sign and publish
+-------------------
 TODO
 
