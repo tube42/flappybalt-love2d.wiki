@@ -1,14 +1,11 @@
 
 
-2. build game and fix issues
-----------------------------
+add game, fix issues
+---------------------
 
-The Android port looks for game.love amongs its assets, if it doesn't find it there it will look for main.lua in /sdcard/lovegame. If that also fails it will show you the "no game" screen. What we will do next is to create a game.love file, put it at in the right place and then rebuild the APK.
+The Android port looks for game.love among its assets, if it doesn't find it there it will look for *main.lua* in */sdcard/lovegame*. If that also fails it will show you the "no game" screen. What we will do next is to create a game.love file, put it at in the right place and then rebuild the APK.
 
-
-First, lets get the game packaged as a .love file:
-
-::
+First, lets package the game as a .love file::
 
    cd ~/love-android/
    git clone https://github.com/tube42/flappybalt-love2d.git
@@ -18,7 +15,7 @@ First, lets get the game packaged as a .love file:
    make package
    ls -l *.love
 
-Add it to the android project and recompile it
+This generates *flappybalt.love*. Add it to the android project and recompile it
 ::
 
    cd ~/love-android/love-android-sdl2
@@ -33,7 +30,7 @@ The game is now on your phone but does not yet work properly. Lets look at some 
 Don't be a dick!
 ~~~~~~~~~~~~~~~~
 
-Lets start with a (to me) very important fix: permission minimization. Open the AndroidManifest.xml and remove these lines::
+Lets start with (at least to me) the most important fix: **permission minimization**. Open *AndroidManifest.xml* and remove these lines::
 
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-permission android:name="android.permission.VIBRATE"/>
@@ -43,21 +40,23 @@ Lets start with a (to me) very important fix: permission minimization. Open the 
 
 You don't need these permissions and asking for too many permissions is just lame and Android users hate that.
 
-
 Version differences
 ~~~~~~~~~~~~~~~~~~~
-You will get an error about call to 'getWidth'. This is because this and getHeight() has moved from love.window to love.graphics. Try this
-::
+If you run the game on your phone you will get an error about call to 'getWidth'. 
+Remember when I noted that we are using different versions of löve2d on PC and Android? Well, that causes problems like this. In 0.10.0 love.window.getHeight() was moved to love.graphics.getHeight(). Add this to beginning of main.lua to fix it::
 
    -- make it work on both 0.9.x (PC) and 0.10.x (phone)
    local getWidth = love.window.getWidth or love.graphics.getWidth
    local getHeight = love.window.getHeight or love.graphics.getHeight
 
-Then replace all other calls with these two.
+Then replace all calls to those functions with with these two.
+
+
+*Personal note: I think it is very adorable that the löve2d team break the API like this. After all, nothing make a developer happier than seeing his fully functional game stops functioning when the framework is updated...*
 
 Screen orientation
 ~~~~~~~~~~~~~~~~~~
-On my device the game runs landscape mode. Fix that by editing the orientation in the AndroidManifest.xml file:
+On my device the game runs landscape mode. Fix that by editing the orientation in the *AndroidManifest.xml* file:
 ::
 
    ...
@@ -96,22 +95,24 @@ Now the scale is okay but the screen may not be centred. Compute the virtual (0,
   local x0 = math.floor( (getWidth() / SCALE - 160) / 2)
   local y0 = math.floor( (getHeight() / SCALE - 240) / 2)
 
-Then make sure the camera uses it::
+Also, since we are not using the entire screen anym ore, change *sw* and *sh* to reflect that::
+
+   local sw = 160
+   local sh = 240
+
+Also make sure the camera uses the new origin it::
 
    function app:load()
       ...
       self.camera.x = -x0 * SCALE
       self.camera.y = -y0 * SCALE
 
-Also add this line to the same function to get rid of the ugly black borders::
+And add this line to the same function to get rid of the ugly black borders::
 
   love.graphics.setBackgroundColor( 176, 176, 191)
 
 
-Fix the paddle position
-~~~~~~~~~~~~~~~~~~~~~~~
-
-TODO
+*Personal note: Reverend J. Gruber who represented West Baptist Church in San Francisco argued in 1887 that the only  resolution God approves of is 320×480. If people had listened to the good Reverend we would of course not have all these problems today. On the other hand, it is reported that the Reverend later revised the exact numbers so many times that today nobody really cares about his opinion any more.*
 
 Fix save file
 ~~~~~~~~~~~~~
