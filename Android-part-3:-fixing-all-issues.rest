@@ -4,7 +4,6 @@ add game, fix issues
 ---------------------
 
 The Android port looks for game.love among its assets, if it doesn't find it there it will look for *main.lua* in */sdcard/lovegame*. If that also fails it will show you the "no game" screen. What we will do next is to create a game.love file, put it at in the right place and then rebuild the APK.
-
 First, lets package the game as a .love file::
 
    cd ~/love-android/
@@ -39,11 +38,17 @@ Lets start with (at least to me) the most important fix: **permission minimizati
   <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 
 You don't need these permissions and asking for too many permissions is just lame and Android users hate that.
+Also, make sure you have read `this <http://blog.danlew.net/2014/11/26/i-dont-need-your-permission/>`_ before continuing.
+
+
+*Personal note: every now and then a dick-dev comes up with an excuse to include more permissions than strictly needed. The most common excuses for this disgusting behaviour is (I) my app is so advanced in need many permissions and (II) I need it to work around a obscure Samsung bug and (III) it improves the user experience. All are lies of course and the dick-dev probably works for the NSA or the Illumnati trying to siphon your phone of precious text messages you sent when drunk or you collection of cure cat pictures.*
+
+
 
 Version differences
 ~~~~~~~~~~~~~~~~~~~
-If you run the game on your phone you will get an error about call to 'getWidth'. 
-Remember when I noted that we are using different versions of löve2d on PC and Android? Well, that causes problems like this. In 0.10.0 love.window.getHeight() was moved to love.graphics.getHeight(). Add this to beginning of main.lua to fix it::
+If you run the game on your phone you will get an error a about call to 'getWidth'. 
+Remember when I noted that we are using different versions of löve2d on PC and Android? Well, now is when that bites us in the ass. In 0.10.0 love.window.getHeight() was moved to love.graphics.getHeight(). Add this snippet to the beginning of main.lua to fix it::
 
    -- make it work on both 0.9.x (PC) and 0.10.x (phone)
    local getWidth = love.window.getWidth or love.graphics.getWidth
@@ -52,12 +57,11 @@ Remember when I noted that we are using different versions of löve2d on PC and 
 Then replace all calls to those functions with with these two.
 
 
-*Personal note: I think it is very adorable that the löve2d team break the API like this. After all, nothing make a developer happier than seeing his fully functional game stops functioning when the framework is updated...*
+*Personal note: I think it is very adorable that the löve2d team breaks the API like this. After all, nothing improves morales than seeing a previously working game stops working when the framework is updated...*
 
 Screen orientation
 ~~~~~~~~~~~~~~~~~~
-On my device the game runs landscape mode. Fix that by editing the orientation in the *AndroidManifest.xml* file:
-::
+On my device the game runs in landscape mode. Fix it by changing the orientation to portrait in *AndroidManifest.xml* ::
 
    ...
    android:screenOrientation="portrait" >
@@ -80,9 +84,8 @@ The game uses keyboard for control but we only have touch. Add these lines to ma
 Fix resolution
 ~~~~~~~~~~~~~~
 
-The original game is hard-coded to 160x240 with three times magnifications (hence 480x720). This approach does not work on a phone where you can come across all kind of screen sizes. Since the art and physics are hard-coded to this resolution we cant really do much other than maximizing our use of the screen area.
-
-Start by computing the scale, change this line::
+The original game is hard-coded to 160x240 with three times magnifications (hence 480x720). This approach does not work on phones which come in all kind of screen sizes. Since the art and physics are hard-coded to this resolution we cant really do much other than maximizing our use of the screen area by scaling and centring the 160x240.
+First change the old scale::
 
   local SCALE = 3
 
@@ -90,36 +93,38 @@ To::
 
   local SCALE = math.floor( math.max( 1, math.min( getWidth() / 160, getHeight() / 240)))
 
-Now the scale is okay but the screen may not be centred. Compute the virtual (0,0) for game to be centred::
+Now the scale is okay but the screen is not be centred. Compute the virtual (0,0) for game to be centred, also change *sw* and *sh* to reflect that we are (probably not using the entire screen any more::
 
   local x0 = math.floor( (getWidth() / SCALE - 160) / 2)
   local y0 = math.floor( (getHeight() / SCALE - 240) / 2)
+  local sw = 160
+  local sh = 240
 
-Also, since we are not using the entire screen anym ore, change *sw* and *sh* to reflect that::
-
-   local sw = 160
-   local sh = 240
-
-Also make sure the camera uses the new origin it::
+Then make sure the camera uses the new origin and that the background matches the screen so we don't see any ugly black bars around the game::
 
    function app:load()
       ...
       self.camera.x = -x0 * SCALE
       self.camera.y = -y0 * SCALE
+      love.graphics.setBackgroundColor( 176, 176, 191)
 
-And add this line to the same function to get rid of the ugly black borders::
-
-  love.graphics.setBackgroundColor( 176, 176, 191)
 
 
 *Personal note: Reverend J. Gruber who represented West Baptist Church in San Francisco argued in 1887 that the only  resolution God approves of is 320×480. If people had listened to the good Reverend we would of course not have all these problems today. On the other hand, it is reported that the Reverend later revised the exact numbers so many times that today nobody really cares about his opinion any more.*
 
 Fix save file
 ~~~~~~~~~~~~~
-TODO
+You might have noticed that the high score is not saved on Android. This turns out to be a bug in löve2d that manifests only in newer android releases. The issue is found `here <https://bitbucket.org/MartinFelis/love-android-sdl2/issues/132/could-not-set-write-directory-on-android-6>`_ . Make sure to annoy the developer until he fixes this.
+
+Technically, we could code around this bug but it is always better to fix the source.
+
+*Personal note: you do not need "android.permission.WRITE_EXTERNAL_STORAGE" to save files to internal storage which is private to each app. So you can have load/save functions without giving yourself access to users private data*
 
 
-3. sign and publish
--------------------
-TODO
+Are we done yet?
+================
 
+At this point, we have a game that (kind of) runs on Android. You can see all the changes we did in commit 4a52b043612
+
+
+Continue to `part 4 <https://github.com/tube42/flappybalt-love2d/wiki/Android-part-4:-publish-it!>`_ to see how we can publish this masterpiece.
