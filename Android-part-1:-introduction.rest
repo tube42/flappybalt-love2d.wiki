@@ -1,0 +1,52 @@
+Flappybalt on Android
+=====================
+
+This guide explains how to package the flappybolt löve2d game for Android and publish it. The process is divided into four major parts:
+
+1. Introduction, i.e. this page
+2. `How to compile love for Android <https://github.com/tube42/flappybalt-love2d/wiki/Android-part-2:-compile-l%C3%B6ve2d-for-Android>`_
+3. `How to build and tune your game for Android <https://github.com/tube42/flappybalt-love2d/wiki/Android-part-3:-fixing-all-issues>`_
+4. `How to sign and publish your game <https://github.com/tube42/flappybalt-love2d/wiki/Android-part-4:-publish-it!>`_
+
+
+But first....
+~~~~~~~~~~~~~
+
+Before we start, some very important things to consider
+
+
+1. This guide is for n00bs not idiots. If you are an idiot, please stop reading now :)
+2. You need an actual Android device to test your code. 
+3. Use the Github Issues page of the project if you want to discuss this guide. You could also email me, hit me on twitter or show up unannounced at my doorstep by I really prefer github issues to all those...
+4. If you find this guide useful, please star the project on github. It will make it easier for other people to find it
+
+Where did we came from?
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Also, before we do anything lets establish our starting point:
+
+1. I am using Ubuntu 16.04 and so should you. You may use a virtual machine, but getting the VM to talk to the phone can be tricky.
+2. I am using the standard OS packages for Lua 5.1.5 and löve 0.9.1, which are NOT the most recent versions (typical Ubuntu)
+3. You have the standard tools installed
+::
+
+   sudo apt-get install -y wget git gcc
+
+
+4. You also need love and lua, but you probably already have them
+::
+
+   sudo apt-get install -y love lua5.1
+
+
+5. The starting point for code is flappybolt-love2d commit a7f65ea2ed, which has been developed on PC without any preparations for mobile
+::
+
+    git clone https://github.com/tube42/flappybalt-love2d.git
+    cd flappybalt-love2d
+    git checkout a7f65ea2ed
+    make run
+
+
+
+Continue to `part 2 <https://github.com/tube42/flappybalt-love2d/wiki/Android-part-2:-compile-l%C3%B6ve2d-for-Android>`_ 
