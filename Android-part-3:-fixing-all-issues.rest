@@ -84,7 +84,7 @@ The game uses keyboard for control but we only have touch. Add these lines to ma
 Fix resolution
 ~~~~~~~~~~~~~~
 
-*Personal note: Back when iPhones where all 320x480 and 3.5 inches people like John Gruber and Rene Ritchie managed to convince a `few misguided souls <http://gizmodo.com/5847981/this-is-why-the-iphones-screen-will-always-be-35-inches>`_ that it was the perfect combination and the only valid one. That  Android was "fragmented" for being different. Today we all know better, it is only good that devices come in all shapes and sizes. As a developer you will need to accept this, and invest some (thankfully minimal) efforts in the beginning on it.*
+*Personal note: Back when iPhones where all 320x480 and 3.5 inches people like John Gruber and Rene Ritchie managed to convince a few misguided souls that it was the only valid combination; that Android was "fragmented" for being different. Today we all know better: it is only good that devices come in all shapes and sizes. As a developer you will need to accept this, and invest some (thankfully minimal) efforts in the beginning of your project on this issue.*
 
 
 
