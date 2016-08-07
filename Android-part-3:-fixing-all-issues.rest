@@ -84,6 +84,10 @@ The game uses keyboard for control but we only have touch. Add these lines to ma
 Fix resolution
 ~~~~~~~~~~~~~~
 
+*Personal note: Back when iPhones where all 320x480 and 3.5 inches people like John Gruber and Rene Ritchie managed to convince a `few misguided souls <http://gizmodo.com/5847981/this-is-why-the-iphones-screen-will-always-be-35-inches>`_ that it was the perfect combination and the only valid one. That  Android was "fragmented" for being different. Today we all know better, it is only good that devices come in all shapes and sizes. As a developer you will need to accept this, and invest some (thankfully minimal) efforts in the beginning on it.*
+
+
+
 The original game is hard-coded to 160x240 with three times magnifications (hence 480x720). This approach does not work on phones which come in all kind of screen sizes. Since the art and physics are hard-coded to this resolution we cant really do much other than maximizing our use of the screen area by scaling and centring the 160x240.
 First change the old scale::
 
@@ -108,9 +112,6 @@ Then make sure the camera uses the new origin and that the background matches th
       self.camera.y = -y0 * SCALE
       love.graphics.setBackgroundColor( 176, 176, 191)
 
-
-
-*Personal note: Reverend J. Gruber who represented West Baptist Church in San Francisco argued in 1887 that the only  resolution God approves of is 320×480. If people had listened to the good Reverend we would of course not have all these problems today. On the other hand, it is reported that the Reverend later revised the exact numbers so many times that today nobody really cares about his opinion any more.*
 
 Fix save file
 ~~~~~~~~~~~~~
