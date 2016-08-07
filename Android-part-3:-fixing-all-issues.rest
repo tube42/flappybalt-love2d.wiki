@@ -88,7 +88,7 @@ Fix resolution
 
 
 
-The original game is hard-coded to 160x240 with three times magnifications (hence 480x720). This approach does not work on phones which come in all kind of screen sizes. Since the art and physics are hard-coded to this resolution we cant really do much other than maximizing our use of the screen area by scaling and centring the 160x240.
+The original game is hard-coded to 160x240 with three times magnifications (hence 480x720), which will not work on all smartphones. Since the art and physics are hard-coded to this resolution we cant really do much other than maximizing our use of the screen area by scaling and centring the 160x240.
 First change the old scale::
 
   local SCALE = 3
@@ -97,14 +97,14 @@ To::
 
   local SCALE = math.floor( math.max( 1, math.min( getWidth() / 160, getHeight() / 240)))
 
-Now the scale is okay but the screen is not be centred. Compute the virtual (0,0) for game to be centred, also change *sw* and *sh* to reflect that we are (probably not using the entire screen any more::
+Compute the virtual (0,0) to center the game canvas, also change *sw* and *sh* to reflect that we are (probably) not using the entire screen any more::
 
   local x0 = math.floor( (getWidth() / SCALE - 160) / 2)
   local y0 = math.floor( (getHeight() / SCALE - 240) / 2)
   local sw = 160
   local sh = 240
 
-Then make sure the camera uses the new origin and that the background matches the screen so we don't see any ugly black bars around the game::
+Update camera to use the new origin. Also change screen background to match game canvas to avoid any ugly black bars around the game::
 
    function app:load()
       ...
