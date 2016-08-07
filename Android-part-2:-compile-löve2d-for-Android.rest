@@ -30,7 +30,7 @@ Anyway, you will need to set some variables so the system can find our tools lat
    # You may want to add these to your ~/.bashrc to avoid typing the them every time
    export ANDROID_NDK=~/love-android/android-ndk-r9c
    export ANDROID_HOME=~/love-android/android-sdk-linux
-   export PATH=$ANDROID_HOME/tools:$ANDROID_SDK/platform-tools:$ANDROID_NDK:$PATH
+   export PATH=$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools:$ANDROID_NDK:$PATH
 
 Compiling love2d for Android
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
