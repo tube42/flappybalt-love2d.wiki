@@ -41,7 +41,7 @@ You don't need these permissions and asking for too many permissions is just lam
 Also, make sure you have read `this <http://blog.danlew.net/2014/11/26/i-dont-need-your-permission/>`_ before continuing.
 
 
-*Personal note: every now and then a dick-dev comes up with an excuse to include more permissions than strictly needed. The most common excuses for this disgusting behaviour is (I) my app is so advanced in need many permissions and (II) I need it to work around a obscure Samsung bug and (III) it improves the user experience. All are lies of course and the dick-dev probably works for the NSA or the Illumnati trying to siphon your phone of precious text messages you sent when drunk or you collection of cure cat pictures.*
+*Personal note: every now and then a dick-dev comes up with an excuse to include more permissions than strictly needed. The most common excuses for this disgusting behaviour is (I) my app is so advanced in need many permissions and (II) I need it to work around a obscure Samsung bug and (III) it improves the user experience. All are lies of course and the dick-dev probably works for the NSA or the Illumnati trying to siphon your phone of precious text messages you sent when drunk or you collection of cute cat pictures.*
 
 
 
